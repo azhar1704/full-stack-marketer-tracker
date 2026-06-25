@@ -1,91 +1,287 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 210" width="540" height="210">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 250">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#152238;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#1E3357;stop-opacity:1" />
+    <linearGradient id="leftBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E1B2E"/>
+      <stop offset="100%" stop-color="#152238"/>
     </linearGradient>
-    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#6B8EC4;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#8AAED6;stop-opacity:0.6" />
+    <linearGradient id="rightBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#152238"/>
+      <stop offset="100%" stop-color="#1B2F50"/>
     </linearGradient>
+    <linearGradient id="accentH" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6B8EC4"/>
+      <stop offset="100%" stop-color="#8AAED6" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="divider" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#6B8EC4" stop-opacity="0.05"/>
+      <stop offset="40%"  stop-color="#6B8EC4" stop-opacity="0.7"/>
+      <stop offset="60%"  stop-color="#8AAED6" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#6B8EC4" stop-opacity="0.05"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
   </defs>
 
-  <!-- Background -->
-  <rect width="540" height="210" fill="url(#bgGrad)" rx="8"/>
-  <!-- Subtle border -->
-  <rect width="540" height="210" fill="none" stroke="#6B8EC4" stroke-width="0.8" stroke-opacity="0.3" rx="8"/>
+  <!-- ══════════════════════════════════════════ -->
+  <!--  BACKGROUNDS                               -->
+  <!-- ══════════════════════════════════════════ -->
+  <rect width="800" height="250" fill="#0C1826" rx="9"/>
+  <!-- Left panel -->
+  <rect x="1" y="1" width="316" height="248" fill="url(#leftBg)" rx="8"/>
+  <!-- Right panel -->
+  <rect x="320" y="1" width="479" height="248" fill="url(#rightBg)" rx="8"/>
 
-  <!-- ── Building Icon ── -->
-  <g transform="translate(36, 28)">
+  <!-- ══════════════════════════════════════════ -->
+  <!--  BUILDING ICON (left panel)                -->
+  <!-- ══════════════════════════════════════════ -->
+  <g transform="translate(28, 32)">
     <!-- LP monogram above icon -->
-    <text x="62" y="14"
+    <text x="54" y="13"
       font-family="'Arial Black', Arial, sans-serif"
-      font-size="11"
-      font-weight="900"
-      fill="#8AAED6"
-      text-anchor="middle"
-      letter-spacing="4">LP</text>
+      font-size="10" font-weight="900"
+      fill="#8AAED6" text-anchor="middle" letter-spacing="5">LP</text>
 
-    <!-- Stacked building bars: narrow at top, widening downward -->
-    <rect x="47" y="20"  width="30"  height="7" rx="2" fill="white"/>
-    <rect x="36" y="32"  width="52"  height="8" rx="2" fill="white"/>
-    <rect x="22" y="45"  width="80"  height="8" rx="2" fill="white"/>
-    <rect x="8"  y="58"  width="108" height="8" rx="2" fill="white"/>
-    <rect x="0"  y="71"  width="124" height="9" rx="2" fill="white"/>
+    <!-- Stacked bars: narrow → wide (top → bottom) -->
+    <rect x="39" y="19"  width="30"  height="7"  rx="2" fill="white"/>
+    <rect x="28" y="30"  width="52"  height="7"  rx="2" fill="white"/>
+    <rect x="16" y="41"  width="76"  height="8"  rx="2" fill="white"/>
+    <rect x="4"  y="53"  width="100" height="8"  rx="2" fill="white"/>
+    <rect x="0"  y="65"  width="108" height="9"  rx="2" fill="white"/>
 
-    <!-- Ground accent line -->
-    <rect x="0" y="84" width="124" height="3" rx="1.5" fill="url(#accentGrad)"/>
+    <!-- Ground accent bar -->
+    <rect x="0" y="78" width="108" height="2.5" rx="1.5" fill="url(#accentH)"/>
 
-    <!-- Three small accent dots -->
-    <circle cx="30"  cy="93" r="2.5" fill="#6B8EC4" opacity="0.55"/>
-    <circle cx="62"  cy="93" r="2.5" fill="#6B8EC4" opacity="0.55"/>
-    <circle cx="94"  cy="93" r="2.5" fill="#6B8EC4" opacity="0.55"/>
+    <!-- Three accent dots -->
+    <circle cx="27"  cy="87" r="2.5" fill="#6B8EC4" opacity="0.6"/>
+    <circle cx="54"  cy="87" r="2.5" fill="#6B8EC4" opacity="0.6"/>
+    <circle cx="81"  cy="87" r="2.5" fill="#6B8EC4" opacity="0.6"/>
   </g>
 
-  <!-- Vertical divider -->
-  <line x1="195" y1="28" x2="195" y2="182"
-        stroke="#6B8EC4" stroke-width="0.8" stroke-opacity="0.35"/>
-
-  <!-- ── Brand Text ── -->
-  <g transform="translate(215, 0)">
+  <!-- ══════════════════════════════════════════ -->
+  <!--  BRAND TEXT (left panel)                   -->
+  <!-- ══════════════════════════════════════════ -->
+  <g transform="translate(152, 0)">
+    <!-- "LP" accent tag -->
+    <text x="0" y="72"
+      font-family="Arial, Helvetica, sans-serif"
+      font-size="10" fill="#6B8EC4" letter-spacing="5" opacity="0.85">· LP ·</text>
 
     <!-- Primary brand name -->
-    <text x="0" y="98"
-      font-family="'Arial Black', 'Arial Bold', Arial, sans-serif"
-      font-size="56"
-      font-weight="900"
-      fill="white"
-      letter-spacing="5">SURBHI</text>
+    <text x="0" y="112"
+      font-family="'Arial Black', Arial, sans-serif"
+      font-size="38" font-weight="900"
+      fill="white" letter-spacing="3">SURBHI</text>
 
-    <!-- Accent underline beneath brand name -->
-    <rect x="2" y="106" width="298" height="2.5" rx="1.5" fill="url(#accentGrad)"/>
+    <!-- Accent underline -->
+    <rect x="1" y="119" width="150" height="2" rx="1" fill="url(#accentH)"/>
 
-    <!-- Subtitle -->
-    <text x="4" y="133"
+    <!-- Industrial Hub subtitle -->
+    <text x="1" y="141"
       font-family="Arial, Helvetica, sans-serif"
-      font-size="14.5"
-      font-weight="400"
-      fill="#8AAED6"
-      letter-spacing="9">DEVELOPERS</text>
+      font-size="13.5" font-weight="700"
+      fill="#8AAED6" letter-spacing="4">INDUSTRIAL HUB</text>
 
-    <!-- Group label -->
-    <text x="4" y="157"
+    <!-- Thin spacer line -->
+    <line x1="0" y1="158" x2="148" y2="158"
+          stroke="#6B8EC4" stroke-width="0.6" opacity="0.3"/>
+
+    <!-- Developers tag -->
+    <text x="1" y="174"
       font-family="Arial, Helvetica, sans-serif"
-      font-size="10.5"
-      fill="#6B8EC4"
-      letter-spacing="3"
-      opacity="0.8">LP GROUP OF COMPANIES</text>
-
-    <!-- Thin separator -->
-    <line x1="2" y1="168" x2="290" y2="168"
-          stroke="#6B8EC4" stroke-width="0.5" opacity="0.25"/>
-
-    <!-- Tagline -->
-    <text x="2" y="183"
-      font-family="Arial, Helvetica, sans-serif"
-      font-size="9.5"
-      fill="#6B8EC4"
-      letter-spacing="1.5"
-      opacity="0.65">BUILDING DREAMS · CREATING LANDMARKS</text>
+      font-size="10" fill="#6B8EC4" letter-spacing="5" opacity="0.75">DEVELOPERS</text>
   </g>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!--  DIVIDER                                   -->
+  <!-- ══════════════════════════════════════════ -->
+  <rect x="318" y="0" width="2" height="250" fill="url(#divider)"/>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!--  RIGHT PANEL — ARTISTIC LAYER              -->
+  <!-- ══════════════════════════════════════════ -->
+
+  <!-- Background blueprint grid dots -->
+  <g opacity="0.12" fill="#8AAED6">
+    <circle cx="540" cy="35"  r="1.8"/><circle cx="575" cy="35"  r="1.8"/>
+    <circle cx="610" cy="35"  r="1.8"/><circle cx="645" cy="35"  r="1.8"/>
+    <circle cx="680" cy="35"  r="1.8"/><circle cx="715" cy="35"  r="1.8"/>
+    <circle cx="750" cy="35"  r="1.8"/><circle cx="785" cy="35"  r="1.8"/>
+    <circle cx="540" cy="70"  r="1.8"/><circle cx="575" cy="70"  r="1.8"/>
+    <circle cx="610" cy="70"  r="1.8"/><circle cx="645" cy="70"  r="1.8"/>
+    <circle cx="680" cy="70"  r="1.8"/><circle cx="715" cy="70"  r="1.8"/>
+    <circle cx="750" cy="70"  r="1.8"/><circle cx="785" cy="70"  r="1.8"/>
+    <circle cx="540" cy="105" r="1.8"/><circle cx="575" cy="105" r="1.8"/>
+    <circle cx="610" cy="105" r="1.8"/><circle cx="645" cy="105" r="1.8"/>
+    <circle cx="680" cy="105" r="1.8"/><circle cx="715" cy="105" r="1.8"/>
+    <circle cx="750" cy="105" r="1.8"/><circle cx="785" cy="105" r="1.8"/>
+    <circle cx="540" cy="140" r="1.8"/><circle cx="575" cy="140" r="1.8"/>
+    <circle cx="610" cy="140" r="1.8"/><circle cx="645" cy="140" r="1.8"/>
+    <circle cx="680" cy="140" r="1.8"/><circle cx="715" cy="140" r="1.8"/>
+    <circle cx="750" cy="140" r="1.8"/><circle cx="785" cy="140" r="1.8"/>
+  </g>
+
+  <!-- Large decorative concentric arcs (background) -->
+  <g opacity="0.1" fill="none" stroke="#8AAED6">
+    <circle cx="790" cy="125" r="160" stroke-width="1"/>
+    <circle cx="790" cy="125" r="120" stroke-width="1"/>
+    <circle cx="790" cy="125" r="80"  stroke-width="1"/>
+    <circle cx="790" cy="125" r="42"  stroke-width="1"/>
+  </g>
+
+  <!-- Subtle diagonal blueprint lines -->
+  <g stroke="#6B8EC4" stroke-width="0.7" opacity="0.08">
+    <line x1="490" y1="0"   x2="800" y2="250"/>
+    <line x1="540" y1="0"   x2="800" y2="195"/>
+    <line x1="590" y1="0"   x2="800" y2="140"/>
+    <line x1="640" y1="0"   x2="800" y2="85"/>
+    <line x1="460" y1="0"   x2="800" y2="265"/>
+  </g>
+
+  <!-- ── FACTORY INDUSTRIAL SILHOUETTE (artistic wireframes) ── -->
+  <g stroke="#8AAED6" fill="none" opacity="0.38">
+
+    <!-- Chimney stack 1 (tallest, leftmost) -->
+    <rect x="553" y="22" width="16" height="105" rx="3" stroke-width="1.2"/>
+    <!-- Chimney cap detail -->
+    <rect x="550" y="19" width="22" height="6"  rx="2" stroke-width="1"/>
+    <!-- Steam wisps from chimney 1 -->
+    <path d="M561,19 Q556,8 562,0"  stroke-width="1" stroke-dasharray="3,3" opacity="0.6"/>
+    <path d="M565,19 Q572,6 568,0"  stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+
+    <!-- Chimney stack 2 (medium) -->
+    <rect x="575" y="38" width="13" height="89" rx="2" stroke-width="1.2"/>
+    <rect x="572" y="35" width="19" height="5"  rx="2" stroke-width="1"/>
+    <!-- Steam wisps from chimney 2 -->
+    <path d="M581,35 Q576,24 582,16" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+
+    <!-- Main factory building -->
+    <rect x="553" y="127" width="105" height="115" rx="3" stroke-width="1.4"/>
+    <!-- Windows grid in main building: 3 cols × 4 rows -->
+    <rect x="566" y="140" width="14" height="10" rx="1" stroke-width="0.9"/>
+    <rect x="588" y="140" width="14" height="10" rx="1" stroke-width="0.9"/>
+    <rect x="610" y="140" width="14" height="10" rx="1" stroke-width="0.9"/>
+    <rect x="566" y="158" width="14" height="10" rx="1" stroke-width="0.9"/>
+    <rect x="588" y="158" width="14" height="10" rx="1" stroke-width="0.9"/>
+    <rect x="610" y="158" width="14" height="10" rx="1" stroke-width="0.9"/>
+    <rect x="566" y="176" width="14" height="10" rx="1" stroke-width="0.9"/>
+    <rect x="588" y="176" width="14" height="10" rx="1" stroke-width="0.9"/>
+    <rect x="610" y="176" width="14" height="10" rx="1" stroke-width="0.9"/>
+    <rect x="566" y="194" width="14" height="10" rx="1" stroke-width="0.9"/>
+    <rect x="588" y="194" width="14" height="10" rx="1" stroke-width="0.9"/>
+    <rect x="610" y="194" width="14" height="10" rx="1" stroke-width="0.9"/>
+    <!-- Rooftop units on main building -->
+    <rect x="570" y="120" width="22" height="9"  rx="2" stroke-width="0.9"/>
+    <rect x="605" y="118" width="18" height="11" rx="2" stroke-width="0.9"/>
+
+    <!-- Annexe / side building -->
+    <rect x="658" y="148" width="72" height="94"  rx="3" stroke-width="1.4"/>
+    <!-- Windows in annexe: 2 cols × 3 rows -->
+    <rect x="668" y="162" width="12" height="9" rx="1" stroke-width="0.8"/>
+    <rect x="690" y="162" width="12" height="9" rx="1" stroke-width="0.8"/>
+    <rect x="668" y="180" width="12" height="9" rx="1" stroke-width="0.8"/>
+    <rect x="690" y="180" width="12" height="9" rx="1" stroke-width="0.8"/>
+    <rect x="668" y="198" width="12" height="9" rx="1" stroke-width="0.8"/>
+    <rect x="690" y="198" width="12" height="9" rx="1" stroke-width="0.8"/>
+    <!-- Annexe rooftop -->
+    <rect x="665" y="141" width="30" height="9" rx="2" stroke-width="0.9"/>
+
+    <!-- Elevated walkway / pipe connecting buildings -->
+    <rect x="656" y="168" width="5"  height="5" rx="0"/>
+    <line x1="658" y1="170" x2="553" y2="170" stroke-width="1"/>
+    <!-- Pipe support pillars -->
+    <line x1="580" y1="170" x2="580" y2="180" stroke-width="0.8"/>
+    <line x1="610" y1="170" x2="610" y2="180" stroke-width="0.8"/>
+    <line x1="638" y1="170" x2="638" y2="180" stroke-width="0.8"/>
+
+    <!-- Storage silo (large circle) -->
+    <circle cx="752" cy="182" r="50" stroke-width="1.4"/>
+    <circle cx="752" cy="182" r="36" stroke-width="0.8" opacity="0.5"/>
+    <!-- Silo vertical line -->
+    <line x1="752" y1="132" x2="752" y2="232" stroke-width="0.8" opacity="0.4"/>
+    <!-- Silo horizontal bands -->
+    <line x1="703" y1="162" x2="801" y2="162" stroke-width="0.7" opacity="0.4"/>
+    <line x1="703" y1="182" x2="801" y2="182" stroke-width="0.7" opacity="0.4"/>
+    <line x1="703" y1="202" x2="801" y2="202" stroke-width="0.7" opacity="0.4"/>
+    <!-- Silo cap/dome top -->
+    <path d="M722,132 Q752,110 782,132" stroke-width="1.2"/>
+
+    <!-- Water tower structure (above silo area) -->
+    <rect x="735" y="72"  width="34" height="28" rx="2" stroke-width="1.1"/>
+    <!-- Water tower legs -->
+    <line x1="738" y1="100" x2="733" y2="130" stroke-width="1"/>
+    <line x1="766" y1="100" x2="771" y2="130" stroke-width="1"/>
+    <line x1="748" y1="100" x2="748" y2="130" stroke-width="0.8"/>
+    <!-- Cross brace -->
+    <line x1="733" y1="112" x2="771" y2="125" stroke-width="0.7"/>
+    <line x1="733" y1="125" x2="771" y2="112" stroke-width="0.7"/>
+
+    <!-- Horizontal pipe connecting silo to annexe -->
+    <line x1="730" y1="182" x2="730" y2="182"/>
+    <line x1="658" y1="195" x2="702" y2="195" stroke-width="1.1"/>
+
+    <!-- Ground foundation line -->
+    <line x1="330" y1="242" x2="800" y2="242" stroke-width="1" opacity="0.25"/>
+
+  </g>
+
+  <!-- Glowing accent line at top of right panel -->
+  <rect x="320" y="1" width="479" height="2.5" fill="url(#accentH)" opacity="0.4" rx="1"/>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!--  ADDRESS TEXT (right panel)                -->
+  <!-- ══════════════════════════════════════════ -->
+  <g transform="translate(338, 0)">
+
+    <!-- Section label -->
+    <text x="0" y="56"
+      font-family="Arial, Helvetica, sans-serif"
+      font-size="9" fill="#6B8EC4" letter-spacing="5" opacity="0.8">─── OUR LOCATION ───</text>
+
+    <!-- Address line 1 -->
+    <text x="0" y="82"
+      font-family="Arial, Helvetica, sans-serif"
+      font-size="13" font-weight="700" fill="white" letter-spacing="0.5">PLOT NO. 52, FP–60,</text>
+
+    <!-- Address line 2 -->
+    <text x="0" y="104"
+      font-family="Arial, Helvetica, sans-serif"
+      font-size="13" font-weight="700" fill="white" letter-spacing="0.5">SURBHI INDUSTRIAL ESTATE,</text>
+
+    <!-- Address line 3 -->
+    <text x="0" y="126"
+      font-family="Arial, Helvetica, sans-serif"
+      font-size="13" font-weight="700" fill="white" letter-spacing="0.5">RING ROAD, VATVA,</text>
+
+    <!-- Address line 4 -->
+    <text x="0" y="148"
+      font-family="Arial, Helvetica, sans-serif"
+      font-size="13" font-weight="700" fill="white" letter-spacing="0.5">AHMEDABAD – 382 445</text>
+
+    <!-- State -->
+    <text x="0" y="168"
+      font-family="Arial, Helvetica, sans-serif"
+      font-size="11.5" fill="#8AAED6" letter-spacing="2">GUJARAT, INDIA</text>
+
+    <!-- Thin separator before phone -->
+    <line x1="0" y1="180" x2="185" y2="180"
+          stroke="#6B8EC4" stroke-width="0.6" opacity="0.35"/>
+
+    <!-- Phone -->
+    <text x="0" y="197"
+      font-family="Arial, Helvetica, sans-serif"
+      font-size="12.5" fill="#8AAED6" letter-spacing="1.5">&#9990;  +91 92745 63 63 9</text>
+
+    <!-- Website / email placeholder -->
+    <text x="0" y="216"
+      font-family="Arial, Helvetica, sans-serif"
+      font-size="10" fill="#6B8EC4" letter-spacing="1" opacity="0.7">www.lpsurbhi.com</text>
+  </g>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!--  OUTER BORDER                              -->
+  <!-- ══════════════════════════════════════════ -->
+  <rect x="1" y="1" width="798" height="248"
+        fill="none" stroke="#6B8EC4" stroke-width="1" stroke-opacity="0.25" rx="8"/>
 </svg>
